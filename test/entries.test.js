@@ -54,11 +54,21 @@ test('rejects blank text and author', async () => {
   assert.match((await response.json()).error, /autor y texto/i);
 });
 
-test('serves the mobile-ready main interface', async () => {
+test('serves the mobile-ready main interface with the TORO identity', async () => {
   const app = createApp({ storePath: makeStorePath() });
   const response = await request(app, 'GET', '/');
   assert.equal(response.status, 200);
   const html = await response.text();
   assert.match(html, /viewport/);
-  assert.match(html, /Bitácora TORO/);
+  assert.match(html, /BITÁCORA TORO/);
+  assert.match(html, /Registro compartido/);
+});
+
+test('keeps the author after a successful publication and provides mobile touch sizing', () => {
+  const client = fs.readFileSync(path.join(__dirname, '..', 'public', 'app.js'), 'utf8');
+  const styles = fs.readFileSync(path.join(__dirname, '..', 'public', 'styles.css'), 'utf8');
+  assert.match(client, /textInput\.value = ''/);
+  assert.doesNotMatch(client, /form\.reset\(\)/);
+  assert.match(styles, /min-height:44px/);
+  assert.match(styles, /@media \(max-width:480px\)/);
 });
