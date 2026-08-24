@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171221">
+  <title>Bitácora TORO</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <header><p class="eyebrow">TORO · BITÁCORA COMPARTIDA</p><h1>Bitácora TORO</h1><p class="subtitle">Notas breves para el equipo autorizado.</p></header>
+    <section class="panel" aria-labelledby="new-entry"><h2 id="new-entry">Nueva entrada</h2>
+      <form id="entry-form"><label>Autor<input id="author" name="author" maxlength="80" required autocomplete="name" placeholder="Tu nombre"></label>
+      <label>Nota<textarea id="text" name="text" maxlength="1000" required placeholder="Escribí una nota breve..."></textarea></label>
+      <div class="actions"><span id="status" role="status"></span><button>Guardar entrada</button></div></form>
+    </section>
+    <section aria-labelledby="entries-title"><div class="section-heading"><h2 id="entries-title">Entradas</h2><span id="count"></span></div><div id="entries" class="entries" aria-live="polite"></div></section>
+  </main><script src="/app.js"></script>
+</body></html>
